@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Page</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+.container{
+    max-width:550px;
+    margin:auto;
+    background:#fff;
+    min-height:100vh;
+}
+
+/* HEADER */
+.header{
+    background:#0d6efd;
+    color:#fff;
+    padding:25px;
+}
+
+.amount{
+    font-size:42px;
+    margin-top:15px;
+}
+
+/* UPI BOX */
+.upi-box{
+    padding:20px;
+}
+
+/* 🔥 BOLD COPY BUTTON */
+.copy-btn{
+    border:2px solid #0d6efd;
+    color:#0d6efd;
+    background:#fff;
+    padding:10px 14px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+    font-size:14px;
+}
+
+/* QR SECTION */
+.qr-section{
+    text-align:center;
+    padding:20px;
+}
+
+.qr-section img{
+    width:260px;
+    height:260px;
+}
+
+/* PAY BUTTONS */
+.pay-btn{
+    width:100%;
+    padding:10px;
+    border:none;
+    color:#fff;
+    border-radius:6px;
+    cursor:pointer;
+    margin-top:5px;
+}
+
+/* UTR BUTTON */
+.utr-btn{
+    width:80%;
+    padding:12px;
+    margin-top:20px;
+    border:none;
+    background:#28a745;
+    color:#fff;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* EMPTY UTR BOX */
+.utr-box{
+    width:80%;
+    margin:15px auto 0;
+    height:45px;
+    background:#fff;
+    border:2px solid #000;
+    border-radius:6px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h2>Total Amount</h2>
+        <div class="amount">₹2515.00</div>
+    </div>
+
+    <!-- UPI SECTION -->
+    <div class="upi-box">
+
+        <!-- CUSTOMER NAME -->
+        <div style="margin-bottom:10px;">
+            <b>Customer Name</b><br>
+            <span>Gaurav Gupta</span>
+        </div>
+
+        <!-- UPI + COPY -->
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <div>
+                <b>UPI ID</b><br>
+                <span id="upi">n.jatav@superyes</span>
+            </div>
+
+            <button class="copy-btn" onclick="copyUPI()">
+                Copy UPI
+            </button>
+        </div>
+
+        <!-- PAYTM -->
+        <div style="margin-bottom:15px;">
+            <div style="margin-bottom:5px; font-weight:bold;">Paytm</div>
+            <button class="pay-btn" style="background:#00baf2;">
+                Pay Now
+            </button>
+        </div>
+
+        <!-- PHONEPE -->
+        <div>
+            <div style="margin-bottom:5px; font-weight:bold;">PhonePe</div>
+            <button class="pay-btn" style="background:#5f259f;">
+                Pay Now
+            </button>
+        </div>
+
+    </div>
+
+    <!-- QR SECTION -->
+    <div class="qr-section">
+
+        <h2>Scan QR from your UPI App</h2>
+        <br>
+
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=DEMO-QR">
+
+        <!-- UTR BUTTON -->
+        <button class="utr-btn">
+            Submit UTR Number
+        </button>
+
+        <!-- EMPTY UTR BOX -->
+        <div class="utr-box"></div>
+
+    </div>
+
+</div>
+
+<script>
+function copyUPI() {
+    const upi = document.getElementById("upi").innerText;
+
+    navigator.clipboard.writeText(upi).then(() => {
+        alert("UPI ID Copied Successfully");
+    });
+}
+</script>
+
+</body>
+</html>
